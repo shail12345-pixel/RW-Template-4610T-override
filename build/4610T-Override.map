@@ -207,6 +207,10 @@ Discarded input sections
                 0x00000000       0xbc build/custom/src/autonomous.o
  .ARM.exidx.text._Z12fullLiftTestv
                 0x00000000        0x8 build/custom/src/autonomous.o
+ .text._Z17stage_liftContorlv
+                0x00000000       0x50 build/custom/src/autonomous.o
+ .ARM.exidx.text._Z17stage_liftContorlv
+                0x00000000        0x8 build/custom/src/autonomous.o
  .text._Z6A_2pinv
                 0x00000000      0x438 build/custom/src/autonomous.o
  .ARM.exidx.text._Z6A_2pinv
@@ -243,7 +247,8 @@ Discarded input sections
                 0x00000000        0x8 build/custom/src/autonomous.o
  .data.arm_score_target
                 0x00000000        0x8 build/custom/src/autonomous.o
- .llvm_addrsig  0x00000000        0xb build/custom/src/autonomous.o
+ .bss.stage     0x00000000        0x4 build/custom/src/autonomous.o
+ .llvm_addrsig  0x00000000        0xd build/custom/src/autonomous.o
  .text          0x00000000        0x0 build/custom/src/robot-config.o
  .data.turn_kp  0x00000000        0x8 build/custom/src/robot-config.o
  .bss.turn_ki   0x00000000        0x8 build/custom/src/robot-config.o

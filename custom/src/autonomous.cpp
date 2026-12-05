@@ -407,6 +407,23 @@ void lc_3pin(){
 
 }
 
+//needs tuning 
+int stage = 0;
+void stage_liftContorl(){
+if (stage = 6) {
+  liftHeight.setPosition(407, degrees);
+}else if (stage = 5){
+  liftHeight.setPosition(317, degrees);
+}else if(stage = 4){
+  liftHeight.setPosition(241, degrees);
+} else if (stage = 3){ 
+   liftHeight.setPosition(162, degrees);
+} else if (stage = 2) {
+   liftHeight.setPosition(82, degrees);
+} else if (stage = 1) {
+   liftHeight.setPosition(14, degrees);
+}
+}
 
 void A_2pin(){
   thread a(lc_3pin);
