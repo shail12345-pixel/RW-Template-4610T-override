@@ -520,33 +520,33 @@ void A_2pin_Inverted(){       // normal auton now --> used at WPI & Mill (left s
   claw.spin(reverse,12,volt);
   wait(500,msec);
   //back up
-  driveTo(-6,500);
+  driveTo(-8,500);
   turnToAngle(0,500);
   step_3pin++; //3
   
 
-  // wait(250,msec);
+  wait(250,msec);
 
-  // //go to 2nd pin
-  // claw.spin(reverse,12,volt);
-  // wait(250,msec);
-  // clawRollers.spin(fwd,12,volt);
+  //go to 2nd pin
+  claw.spin(reverse,12,volt);
+  wait(250,msec);
+  clawRollers.spin(fwd,12,volt);
 
-  // moveToPoint(-8,33,1,3000,false,12);
-  // moveToPoint(-13,41,1,1500,false,3);
-  // claw.spin(fwd,12,volt);
-  // wait(100,msec);
-  // step_3pin++; //4
+  moveToPoint(-8,33,1,3000,false,12);
+  moveToPoint(-13,41,1,1500,false,3);
+  claw.spin(fwd,12,volt);
+  wait(100,msec);
+  step_3pin++; //4
   
-  // wait(0.5,sec);
+  wait(0.5,sec);
 
-  // //score 2nd pin
-  // turnToAngle(180,500);
-  // moveToPoint(-3,15,1,2000,true,8);
-  // step_3pin++; //5
-  // wait(500,msec);
-  // claw.spin(reverse,12,volt);
-  // clawRollers.stop(coast);
+  //score 2nd pin
+  turnToAngle(180,500);
+  moveToPoint(-3,15,1,2000,true,8);
+  step_3pin++; //5
+  wait(500,msec);
+  claw.spin(reverse,12,volt);
+  clawRollers.stop(coast);
 
 
   stopChassis(coast);
