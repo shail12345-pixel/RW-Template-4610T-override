@@ -409,7 +409,7 @@ void lc_3pin(){
 
 //needs tuning 
 int stage = 0;
-void stage_liftContorl(){
+void stage_liftControl(){
 if (stage = 6) {
   liftHeight.setPosition(407, degrees);
 }else if (stage = 5){
@@ -425,15 +425,22 @@ if (stage = 6) {
 }
 }
 
-void A_2pin(){
-  thread a(lc_3pin);
+
+///TWO PIN AUTOS///
+
+
+void A_2pin(){ //right side
+ thread a(lc_3pin);
+  inertial_sensor.setRotation(90, degrees);
   
   x_pos = 0;
-  y_pos = 1.5;
+  y_pos = -1.5;
 
 
   toggle_group.spin(fwd,12,volt);
-  wait(800,msec);
+  claw.spin(fwd,6,volt);
+
+  wait(1350,msec);
   toggle_group.stop();
  
 
@@ -441,16 +448,17 @@ void A_2pin(){
   //score preload
   step_3pin++; //1
 
-  moveToPoint(16,14.5,1,2500,true,8);
+  moveToPoint(18,14.75,1,2500,true,8);
+  driveTo(-2 ,750);
   step_3pin++; //2
 
-  wait(500,msec);
+  wait(750,msec);
 
   claw.spin(reverse,12,volt);
   wait(500,msec);
-  lift.spin(fwd, 8,volt);
   //back up
-  driveTo(-10,500);
+  driveTo(-6,500);
+  turnToAngle(0,500);
   step_3pin++; //3
   
 
@@ -459,10 +467,10 @@ void A_2pin(){
   //go to 2nd pin
   claw.spin(reverse,12,volt);
   wait(250,msec);
+  clawRollers.spin(fwd,12,volt);
 
-  moveToPoint(6,28.5,1,3000,false,12);
-  wait(250,msec);
-  moveToPoint(9,38.5,1,1500,false,6);
+  moveToPoint(8,33,1,3000,false,12);
+  moveToPoint(13,41,1,1500,false,3);
   claw.spin(fwd,12,volt);
   wait(100,msec);
   step_3pin++; //4
@@ -471,18 +479,20 @@ void A_2pin(){
 
   //score 2nd pin
   turnToAngle(180,500);
-  moveToPoint(15,12,1,2000,true,10);
+  moveToPoint(3,15,1,2000,true,8);
   step_3pin++; //5
-    wait(500,msec);
+  wait(500,msec);
   claw.spin(reverse,12,volt);
+  clawRollers.stop(coast);
 
 
-  stopChassis(coast);  
+  stopChassis(coast);
 }
 
 
 
-void A_2pin_Inverted(){       // normal auton now
+
+void A_2pin_Inverted(){       // normal auton now --> used at WPI & Mill (left side)
   thread a(lc_3pin);
   inertial_sensor.setRotation(-90, degrees);
   
@@ -502,7 +512,7 @@ void A_2pin_Inverted(){       // normal auton now
   step_3pin++; //1
 
   moveToPoint(-14,14.75,1,2500,true,8);
-  driveTo(-2.5 ,750);
+  driveTo(-2.25 ,750);
   step_3pin++; //2
 
   wait(750,msec);
@@ -544,9 +554,22 @@ void A_2pin_Inverted(){       // normal auton now
   
 }
 
+///SKILLS VERSION OF 2 PIN/// --> currently not working properly
 
-//auto calls the working two pin and then proceeds to score a third -- different variants will be made for different 3rd pin options
-void A_3pin(){
+void skills_2pin(){
+  A_2pin(); // runs rightside 2 pin auto
+  driveTo(-3, 500);
+  turnToAngle(-45,500);
+  driveTo(-10,500);
+
+}
+
+///THREE PIN AUTOS/// --> auto calls the working two pin and then proceeds to score a third 
+
+
+//righthand side auton is ran (2pin):
+
+void A_3pin(){   
   //sets heading to 90
   inertial_sensor.setRotation(90, degrees);
   wait(50, msec);
@@ -573,7 +596,10 @@ void A_3pin(){
 
 }
 
-void A_3pin_Inverted(){
+
+ //lefthand side auton is ran (2pin):
+
+void A_3pin_Inverted(){ 
  //sets heading to 90
   inertial_sensor.setRotation(-90, degrees);
   wait(50, msec);
@@ -601,6 +627,7 @@ void A_3pin_Inverted(){
 }
 
 
+///OTHER AUTONS UNRELATED FROM OUR ABOVE SETS///
 
 void NA_1pin(){
   thread a(lc_3pin);

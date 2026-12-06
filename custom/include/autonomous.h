@@ -54,6 +54,7 @@ void NA_1pin();
 void A_3pin();
 void A_3pin_Inverted();
 void A_2pin_Inverted();
+void skills_2pin();
 void BAL_3pin();
 void MSA_3pin();
 void skills();

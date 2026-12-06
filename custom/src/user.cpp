@@ -432,7 +432,7 @@ void motorStop(){
 // =============================================================================
 
 void runAutonomous() {
-  int auton_selected = 4;
+  int auton_selected = 5;
   thread a(brainD);
   // thread b(conD);
   switch(auton_selected) {
@@ -449,9 +449,10 @@ void runAutonomous() {
     A_2pin_Inverted();
       break; 
     case 5:
-      brainD();
+    skills_2pin();
       break;
     case 6:
+    brainD();
       break;
     case 7:
       break;
