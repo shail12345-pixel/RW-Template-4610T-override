@@ -270,7 +270,7 @@ void clawControl2(){
     }
         claw.spin(fwd,clawSpeed*direction,volt);
 
-    if(direction = 1){
+    if(direction == 1){
       clawRollers.spin(fwd,speed,volt);}
       
   } 

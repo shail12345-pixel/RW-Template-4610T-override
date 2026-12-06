@@ -482,7 +482,7 @@ void A_2pin(){
 
 
 
-void A_2pin_Inverted(){
+void A_2pin_Inverted(){       // normal auton now
   thread a(lc_3pin);
   inertial_sensor.setRotation(-90, degrees);
   
@@ -501,42 +501,42 @@ void A_2pin_Inverted(){
   //score preload
   step_3pin++; //1
 
-  moveToPoint(-14,14.5,1,2500,true,8);
-  driveTo(-2 ,750);
+  moveToPoint(-14,14.75,1,2500,true,8);
+  driveTo(-2.5 ,750);
   step_3pin++; //2
 
-  wait(500,msec);
+  wait(750,msec);
 
   claw.spin(reverse,12,volt);
   wait(500,msec);
-  lift.spin(fwd, 8,volt);
   //back up
-  driveTo(-12,500);
+  driveTo(-6,500);
+  turnToAngle(0,500);
   step_3pin++; //3
   
 
   wait(250,msec);
 
-  // //go to 2nd pin
-  // claw.spin(reverse,12,volt);
-  // wait(250,msec);
-  // clawRollers.spin(fwd,12,volt);
+  //go to 2nd pin
+  claw.spin(reverse,12,volt);
+  wait(250,msec);
+  clawRollers.spin(fwd,12,volt);
 
-  // moveToPoint(-7,28,1,3000,false,12);
-  // moveToPoint(-7,30,1,1500,false,3);
-  // claw.spin(fwd,12,volt);
-  // wait(100,msec);
-  // step_3pin++; //4
+  moveToPoint(-8,33,1,3000,false,12);
+  moveToPoint(-13,41,1,1500,false,3);
+  claw.spin(fwd,12,volt);
+  wait(100,msec);
+  step_3pin++; //4
   
-  // wait(0.5,sec);
+  wait(0.5,sec);
 
-  // //score 2nd pin
-  // turnToAngle(180,500);
-  // moveToPoint(-12,8,1,2000,true,8);
-  // step_3pin++; //5
-  // wait(500,msec);
-  // claw.spin(reverse,12,volt);
-  // clawRollers.stop(coast);
+  //score 2nd pin
+  turnToAngle(180,500);
+  moveToPoint(-3,15,1,2000,true,8);
+  step_3pin++; //5
+  wait(500,msec);
+  claw.spin(reverse,12,volt);
+  clawRollers.stop(coast);
 
 
   stopChassis(coast);
