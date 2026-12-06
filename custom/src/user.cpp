@@ -432,7 +432,7 @@ void motorStop(){
 // =============================================================================
 
 void runAutonomous() {
-  int auton_selected = 5;
+  int auton_selected = 4;
   thread a(brainD);
   // thread b(conD);
   switch(auton_selected) {

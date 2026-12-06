@@ -448,8 +448,8 @@ void A_2pin(){ //right side
   //score preload
   step_3pin++; //1
 
-  moveToPoint(18,14.75,1,2500,true,8);
-  driveTo(-2 ,750);
+  moveToPoint(14,14.75,1,2500,true,8);
+  driveTo(-2.25 ,750);
   step_3pin++; //2
 
   wait(750,msec);
@@ -525,28 +525,28 @@ void A_2pin_Inverted(){       // normal auton now --> used at WPI & Mill (left s
   step_3pin++; //3
   
 
-  wait(250,msec);
+  // wait(250,msec);
 
-  //go to 2nd pin
-  claw.spin(reverse,12,volt);
-  wait(250,msec);
-  clawRollers.spin(fwd,12,volt);
+  // //go to 2nd pin
+  // claw.spin(reverse,12,volt);
+  // wait(250,msec);
+  // clawRollers.spin(fwd,12,volt);
 
-  moveToPoint(-8,33,1,3000,false,12);
-  moveToPoint(-13,41,1,1500,false,3);
-  claw.spin(fwd,12,volt);
-  wait(100,msec);
-  step_3pin++; //4
+  // moveToPoint(-8,33,1,3000,false,12);
+  // moveToPoint(-13,41,1,1500,false,3);
+  // claw.spin(fwd,12,volt);
+  // wait(100,msec);
+  // step_3pin++; //4
   
-  wait(0.5,sec);
+  // wait(0.5,sec);
 
-  //score 2nd pin
-  turnToAngle(180,500);
-  moveToPoint(-3,15,1,2000,true,8);
-  step_3pin++; //5
-  wait(500,msec);
-  claw.spin(reverse,12,volt);
-  clawRollers.stop(coast);
+  // //score 2nd pin
+  // turnToAngle(180,500);
+  // moveToPoint(-3,15,1,2000,true,8);
+  // step_3pin++; //5
+  // wait(500,msec);
+  // claw.spin(reverse,12,volt);
+  // clawRollers.stop(coast);
 
 
   stopChassis(coast);
